@@ -132,12 +132,17 @@ for label, column, value in [
     ("Repeat customers", "is_repeat", 1), ("Single-order customers", "is_repeat", 0),
     ("United Kingdom", "is_uk", 1), ("International", "is_uk", 0),
 ]:
+    if column not in slice_frame.columns:
+        continue
     segment = slice_frame.loc[slice_frame[column].eq(value)]
     slice_rows.append({"Segment": label, "Customers": len(segment),
                        "Observed churn": f"{segment['churn_next90'].mean():.1%}" if len(segment) else "n/a",
                        "Policy C targeted": int(segment["c_targeted"].sum()),
                        "Estimated test profit": float(segment["c_profit"].sum())})
-st.dataframe(pd.DataFrame(slice_rows), hide_index=True, width="stretch")
+if slice_rows:
+    st.dataframe(pd.DataFrame(slice_rows), hide_index=True, width="stretch")
+else:
+    st.info("Segment details are unavailable in this predictions file.")
 
 if (BOOTSTRAP_PATH.exists() and cost == DEFAULT_COST and margin == DEFAULT_MARGIN
         and save_rate == DEFAULT_SAVE_RATE and budget == default_targets * cost):
