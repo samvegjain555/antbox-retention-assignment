@@ -107,6 +107,31 @@ def sensitivity(d: pd.DataFrame, budget: float) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def slice_audit(d: pd.DataFrame, budget: float) -> pd.DataFrame:
+    """Show how Policy C's fixed-setting target list behaves across customer slices."""
+    chosen = select(d, "C", budget, COST, MARGIN, SAVE_RATE, "spend_90d")
+    targeted = d.index.isin(chosen)
+    per_customer = contribution(d, chosen, COST, MARGIN, SAVE_RATE, "spend_90d")
+    definitions = [
+        ("Wholesale (top 1%)", "wholesale_flag_365d", 1),
+        ("Retail", "wholesale_flag_365d", 0),
+        ("Repeat customers", "is_repeat", 1),
+        ("Single-order customers", "is_repeat", 0),
+        ("United Kingdom", "is_uk", 1),
+        ("International", "is_uk", 0),
+    ]
+    rows = []
+    for label, column, value in definitions:
+        mask = d[column].eq(value).to_numpy()
+        segment = d.loc[mask]
+        rows.append({"segment": label, "customers": int(mask.sum()),
+                     "churn_rate": float(segment["churn_next90"].mean()) if len(segment) else None,
+                     "mean_predicted_churn": float(segment["p_churn_model"].mean()) if len(segment) else None,
+                     "C_targeted": int((targeted & mask).sum()),
+                     "C_estimated_test_profit": float(per_customer[mask].sum())})
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     REPORTS.mkdir(exist_ok=True)
     d = load_customers().reset_index(drop=True)
@@ -115,6 +140,7 @@ def main() -> None:
     table, vectors = policy_table(d, budget, "spend_90d")
     ci = bootstrap_ci(vectors)
     sens = sensitivity(d, budget)
+    slices = slice_audit(d, budget)
     gross_on_churners = float((d.loc[d.index.isin(select(d, "C", budget, COST, MARGIN,
                                                        SAVE_RATE, "spend_90d")), "churn_next90"] *
                                 d.loc[d.index.isin(select(d, "C", budget, COST, MARGIN,
@@ -125,6 +151,7 @@ def main() -> None:
     table.to_csv(REPORTS / "phase4_policy_comparison.csv", index=False, float_format="%.6f")
     ci.to_csv(REPORTS / "phase4_bootstrap_intervals.csv", index=False, float_format="%.6f")
     sens.to_csv(REPORTS / "phase4_policy_c_sensitivity.csv", index=False, float_format="%.6f")
+    slices.to_csv(REPORTS / "phase4_policy_c_slices.csv", index=False, float_format="%.6f")
     policy_records = table.astype(object).where(pd.notna(table), None).to_dict(orient="records")
     summary = {"test_cutoff": str(d["cutoff_date"].iloc[0]), "test_customers": len(d),
                "budget_share": BUDGET_SHARE, "max_customers": cap, "offer_cost": COST,
@@ -158,8 +185,10 @@ def main() -> None:
                        .reindex([f"{x:.0%}" for x in [.05, .10, .15, .20, .25, .30, .35, .40]])
                        .reindex(columns=[f"{x:.0%}" for x in [.20, .30, .40, .50]])
                        .reset_index()), "",
+              "## Customer slice audit", "Policy C is applied to the full test population first. This table then separates the selected customers and historical profit by segment; small slices should be read cautiously.", "",
+              md_table(slices), "",
               (f"At the 30% margin and this selected list, the retrospective break-even save rate is about {c_break_even:.1%}. " if c_break_even is not None else "Break-even save rate could not be computed. ") + "This is a historical arithmetic threshold, not a measured campaign response rate.", "",
-              f"Under the stated assumptions, Policy C's estimated test profit is ${c_profit:,.2f}. The largest risk is that 25% save rate is assumed. A randomized holdout is needed to find out whether the offer actually changes customer behavior."]
+              "## Business recommendation", f"Choose Policy C for a controlled pilot: it estimates ${c_profit:,.2f} net profit on this held-out test window under the assignment's default assumptions. Its expected-value ranking considers churn risk and customer spend together, while A and B spend the budget on customers with negative estimated value. The main risk is the unverified 25% save rate, so run a randomized holdout before scaling the offer."]
     (REPORTS / "phase4_policy_comparison.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print((REPORTS / "phase4_policy_comparison.md").read_text(encoding="utf-8"))
 

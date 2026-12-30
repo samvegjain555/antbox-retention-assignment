@@ -1,0 +1,7 @@
+segment,customers,churn_rate,mean_predicted_churn,C_targeted,C_estimated_test_profit
+Wholesale (top 1%),43,0.046512,0.067695,18,-270.000000
+Retail,4251,0.496354,0.650568,411,4693.210500
+Repeat customers,2756,0.366110,0.525183,345,2705.977500
+Single-order customers,1538,0.717165,0.858955,84,1717.233000
+United Kingdom,3911,0.494247,0.653810,351,2968.849500
+International,383,0.467363,0.552030,78,1454.361000

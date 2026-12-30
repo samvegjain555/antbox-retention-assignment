@@ -36,6 +36,19 @@ The full grid is in `phase4_policy_c_sensitivity.csv`; it recalculates C's ranki
 | 35% | 3,699.33 | 8,766.49 | 13,833.66 | 18,900.82 |
 | 40% | 5,147.09 | 10,938.14 | 16,729.18 | 22,520.23 |
 
+## Customer slice audit
+Policy C is applied to the full test population first. This table then separates the selected customers and historical profit by segment; small slices should be read cautiously.
+
+| segment | customers | churn_rate | mean_predicted_churn | C_targeted | C_estimated_test_profit |
+|---|---|---|---|---|---|
+| Wholesale (top 1%) | 43 | 0.05 | 0.07 | 18 | -270.00 |
+| Retail | 4251 | 0.50 | 0.65 | 411 | 4,693.21 |
+| Repeat customers | 2756 | 0.37 | 0.53 | 345 | 2,705.98 |
+| Single-order customers | 1538 | 0.72 | 0.86 | 84 | 1,717.23 |
+| United Kingdom | 3911 | 0.49 | 0.65 | 351 | 2,968.85 |
+| International | 383 | 0.47 | 0.55 | 78 | 1,454.36 |
+
 At the 30% margin and this selected list, the retrospective break-even save rate is about 14.8%. This is a historical arithmetic threshold, not a measured campaign response rate.
 
-Under the stated assumptions, Policy C's estimated test profit is $4,423.21. The largest risk is that 25% save rate is assumed. A randomized holdout is needed to find out whether the offer actually changes customer behavior.
+## Business recommendation
+Choose Policy C for a controlled pilot: it estimates $4,423.21 net profit on this held-out test window under the assignment's default assumptions. Its expected-value ranking considers churn risk and customer spend together, while A and B spend the budget on customers with negative estimated value. The main risk is the unverified 25% save rate, so run a randomized holdout before scaling the offer.

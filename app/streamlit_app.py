@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from pathlib import Path
+import numpy as np
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 PREDICTIONS_PATH = ROOT / "artifacts" / "phase3_test_predictions.csv"
+BOOTSTRAP_PATH = ROOT / "reports" / "phase4_bootstrap_intervals.csv"
 DEFAULT_COST = 15.0
 DEFAULT_MARGIN = 0.30
 DEFAULT_SAVE_RATE = 0.25
@@ -99,6 +101,49 @@ st.subheader("Policy comparison")
 st.bar_chart(chart.set_index("Policy"), y="Estimated net profit", color="#8e44ad")
 st.dataframe(pd.DataFrame([{"Policy": f"{k}: {policy_names[k]}", **results[k]} for k in ("A", "B", "C")]),
              hide_index=True, width="stretch")
+
+best_policy = max(results, key=lambda key: results[key]["net_profit"])
+st.info(f"At these settings, Policy {best_policy} has the highest historical estimated profit. "
+        "The save rate is an assumption, so a randomized holdout is needed to measure the real offer effect.")
+
+st.subheader("Model reliability")
+st.caption("Each point compares average predicted churn with the observed churn rate in an equal-size group of final-test customers. The diagonal is perfect agreement.")
+calibration = customers[["p_churn_model", "churn_next90"]].copy()
+calibration["bin"] = np.ceil(calibration["p_churn_model"].rank(method="first", pct=True) * 10).clip(1, 10).astype(int)
+calibration = calibration.groupby("bin", as_index=False).agg(
+    mean_predicted=("p_churn_model", "mean"), observed_churn_rate=("churn_next90", "mean"))
+calibration_chart = calibration.set_index("mean_predicted")[["observed_churn_rate"]]
+calibration_chart["Perfect agreement"] = calibration_chart.index.to_numpy()
+st.line_chart(calibration_chart, width="stretch")
+
+st.subheader("Policy C: customer segment audit")
+chosen_c = select_customers(customers, "C", budget, cost, margin, save_rate)
+target_ids = set(chosen_c["Customer ID"])
+slice_frame = customers.copy()
+slice_frame["c_targeted"] = slice_frame["Customer ID"].isin(target_ids)
+slice_frame["c_profit"] = np.where(
+    slice_frame["c_targeted"],
+    slice_frame["churn_next90"] * save_rate * margin * slice_frame["spend_90d"] - cost,
+    0.0,
+)
+slice_rows = []
+for label, column, value in [
+    ("Wholesale (top 1%)", "wholesale_flag_365d", 1), ("Retail", "wholesale_flag_365d", 0),
+    ("Repeat customers", "is_repeat", 1), ("Single-order customers", "is_repeat", 0),
+    ("United Kingdom", "is_uk", 1), ("International", "is_uk", 0),
+]:
+    segment = slice_frame.loc[slice_frame[column].eq(value)]
+    slice_rows.append({"Segment": label, "Customers": len(segment),
+                       "Observed churn": f"{segment['churn_next90'].mean():.1%}" if len(segment) else "n/a",
+                       "Policy C targeted": int(segment["c_targeted"].sum()),
+                       "Estimated test profit": float(segment["c_profit"].sum())})
+st.dataframe(pd.DataFrame(slice_rows), hide_index=True, width="stretch")
+
+if (BOOTSTRAP_PATH.exists() and cost == DEFAULT_COST and margin == DEFAULT_MARGIN
+        and save_rate == DEFAULT_SAVE_RATE and budget == default_targets * cost):
+    ci = pd.read_csv(BOOTSTRAP_PATH).set_index("comparison").loc["C"]
+    st.caption(f"At the default settings, Policy C's 95% customer-bootstrap range is "
+               f"{ci['low_95']:,.0f} to {ci['high_95']:,.0f}. This interval does not include uncertainty in the assumed save rate or margin.")
 
 st.subheader("Look up a test customer")
 customer_id = st.selectbox("Customer ID", sorted(customers["Customer ID"].astype(int).tolist()))

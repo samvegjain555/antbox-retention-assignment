@@ -8,6 +8,7 @@ This project cleans UCI Online Retail II, builds point-in-time churn snapshots, 
 - Logistic regression with a separate Platt calibration fold is the selected model. On the final test window it achieved PR-AUC 0.715, ROC-AUC 0.765, and Brier 0.220. Gradient boosting was compared on the same folds and was slightly weaker overall.
 - Under the assignment assumptions and last-90-day spend, policy C (expected value) estimated +$4,423.21 net profit, versus losses for A and B.
 - The 25% save rate is assumed, not measured from a campaign.
+- The live app includes a reliability curve, customer-segment audit, and a bootstrap range for the default policy comparison.
 
 See [Phase 1 data quality](reports/phase1_data_quality.md), [Phase 2 cutoff manifest and leakage results](reports/phase2_windows_net.json), [Phase 3 results](reports/phase3_results.md), [algorithm comparison](reports/phase3_algorithm_comparison.md), and the consolidated [Phase 4 policy comparison](reports/phase4_policy_comparison.md). The older per-policy files show how A, B, and C were first calculated; the consolidated report is the current apples-to-apples comparison and includes bootstrap ranges and Policy C sensitivity.
 

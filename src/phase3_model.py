@@ -276,7 +276,8 @@ def main():
     reliability = pd.concat([baseline_bins, model_raw_bins, model_bins], ignore_index=True)
 
     predictions = test.reset_index()[["Customer ID", "cutoff_date", "recency_days", "mean_gap_days",
-                                      "spend_90d", "wholesale_flag_365d", "churn_next90"]].copy()
+                                      "spend_90d", "invoice_count_365d", "is_repeat", "is_uk",
+                                      "wholesale_flag_365d", "churn_next90"]].copy()
     predictions["simple_rule_score"] = test_score
     predictions["p_churn_baseline"] = p_baseline_raw
     predictions["p_churn_model_raw"] = p_model_raw
