@@ -1,0 +1,19 @@
+{
+  "policy": "B: rank by predicted churn probability",
+  "ranking_rule": "sort p_churn_model descending; break ties by Customer ID ascending",
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "budget_share": 0.1,
+  "customers_targeted": 429,
+  "offer_cost": 15.0,
+  "total_offer_cost": 6435.0,
+  "save_rate": 0.25,
+  "gross_margin": 0.3,
+  "churners_targeted": 323,
+  "average_predicted_churn_probability": 0.9120673869463869,
+  "estimated_profit_last90_spend": -6433.35375,
+  "estimated_profit_average_order": -3282.375375,
+  "average_order_spend_definition": "prior 365-day net spend divided by invoice count",
+  "selection_uses_future_labels": false,
+  "profit_note": "actual test churn labels are used only after selection; save rate is assumed, not causally measured"
+}

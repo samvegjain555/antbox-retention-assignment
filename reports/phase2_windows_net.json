@@ -1,0 +1,80 @@
+{
+  "active_customer_definition": "at least one net purchase in the 365 days before the cutoff",
+  "churn_definition": "no net purchase in the next 90 days",
+  "feature_windows": "365-day lookback, cutoff exclusive; main mode applies only cancellations known by cutoff",
+  "label_windows": "90-day horizon, cutoff inclusive and end exclusive",
+  "cutoff_eligibility": "only cutoffs with a complete 365-day feature lookback and 90-day future label horizon are retained",
+  "main_cancellation_mode": "as_of",
+  "strict_sensitivity": "also exported; it removes pre-cutoff sales cancelled after the cutoff, which follows one literal reading of the brief but uses future information",
+  "training_snapshot": "artifacts/phase2_asof_snapshot_20101215.csv",
+  "final_out_of_time_test_snapshot": "artifacts/phase2_asof_snapshot_20110911.csv",
+  "cutoffs": [
+    {
+      "cutoff": "2010-12-15",
+      "feature_window_start_inclusive": "2009-12-15",
+      "feature_window_end_exclusive": "2010-12-15",
+      "label_window_start_inclusive": "2010-12-15",
+      "label_window_end_exclusive": "2011-03-15",
+      "active_customers": 4196,
+      "returned_next90": 1273,
+      "churned_next90": 2923,
+      "churn_rate": 0.6966158245948523,
+      "snapshot": "artifacts/phase2_asof_snapshot_20101215.csv"
+    },
+    {
+      "cutoff": "2011-03-15",
+      "feature_window_start_inclusive": "2010-03-15",
+      "feature_window_end_exclusive": "2011-03-15",
+      "label_window_start_inclusive": "2011-03-15",
+      "label_window_end_exclusive": "2011-06-13",
+      "active_customers": 4278,
+      "returned_next90": 1603,
+      "churned_next90": 2675,
+      "churn_rate": 0.6252921926133708,
+      "snapshot": "artifacts/phase2_asof_snapshot_20110315.csv"
+    },
+    {
+      "cutoff": "2011-06-13",
+      "feature_window_start_inclusive": "2010-06-13",
+      "feature_window_end_exclusive": "2011-06-13",
+      "label_window_start_inclusive": "2011-06-13",
+      "label_window_end_exclusive": "2011-09-11",
+      "active_customers": 4312,
+      "returned_next90": 1549,
+      "churned_next90": 2763,
+      "churn_rate": 0.6407699443413729,
+      "snapshot": "artifacts/phase2_asof_snapshot_20110613.csv"
+    },
+    {
+      "cutoff": "2011-09-11",
+      "feature_window_start_inclusive": "2010-09-11",
+      "feature_window_end_exclusive": "2011-09-11",
+      "label_window_start_inclusive": "2011-09-11",
+      "label_window_end_exclusive": "2011-12-10",
+      "active_customers": 4294,
+      "returned_next90": 2182,
+      "churned_next90": 2112,
+      "churn_rate": 0.4918490917559385,
+      "snapshot": "artifacts/phase2_asof_snapshot_20110911.csv"
+    }
+  ],
+  "leakage_checks": [
+    {
+      "cutoff": "2010-12-15",
+      "as_of_features_identical_after_truncation": 4196
+    },
+    {
+      "cutoff": "2011-03-15",
+      "as_of_features_identical_after_truncation": 4278
+    },
+    {
+      "cutoff": "2011-06-13",
+      "as_of_features_identical_after_truncation": 4312
+    },
+    {
+      "cutoff": "2011-09-11",
+      "as_of_features_identical_after_truncation": 4294
+    }
+  ],
+  "strict_sensitivity_file": "reports/phase2_cancellation_sensitivity_net.csv"
+}

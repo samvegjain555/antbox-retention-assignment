@@ -1,0 +1,13 @@
+{
+  "policy_variant": "A ascending: shortest time since last purchase",
+  "ranking_rule": "sort recency_days ascending; break ties by Customer ID ascending",
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "customers_targeted": 429,
+  "offer_cost": 15.0,
+  "total_offer_cost": 6435.0,
+  "churners_targeted": 92,
+  "estimated_net_profit": -2565.5662500000003,
+  "roi": -0.398689393939394,
+  "selection_uses_future_labels": false
+}

@@ -1,0 +1,76 @@
+{
+  "candidate": "gradient-boosted shallow regression trees on logistic residuals",
+  "validation_cutoff": "2011-03-15",
+  "calibration_cutoff": "2011-06-13",
+  "training_cutoffs": [
+    "2010-12-15",
+    "2011-03-15"
+  ],
+  "final_test_cutoff": "2011-09-11",
+  "round_candidates": [
+    40,
+    80,
+    120
+  ],
+  "selected_rounds": 120,
+  "platt_calibrator": {
+    "intercept": -0.6562573459820691,
+    "slope": 1.8244255682383
+  },
+  "learning_rate": 0.05,
+  "max_depth": 2,
+  "minimum_leaf_rows": 80,
+  "validation_metrics": [
+    {
+      "rounds": 120,
+      "base_rate": 0.6252921926133708,
+      "pr_auc": 0.8117057468599901,
+      "roc_auc": 0.7653802158336297,
+      "brier": 0.1990512955282568,
+      "ece": 0.1027727194315564
+    },
+    {
+      "rounds": 80,
+      "base_rate": 0.6252921926133708,
+      "pr_auc": 0.8096581777428484,
+      "roc_auc": 0.7605973612560561,
+      "brier": 0.2052579501303157,
+      "ece": 0.116177279842058
+    },
+    {
+      "rounds": 40,
+      "base_rate": 0.6252921926133708,
+      "pr_auc": 0.7896373443591822,
+      "roc_auc": 0.7461281125926271,
+      "brier": 0.21695893109179687,
+      "ece": 0.1258379593599303
+    }
+  ],
+  "test_metrics": [
+    {
+      "model": "Regularized logistic regression + Platt",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.7152657076905963,
+      "roc_auc": 0.7645008532275088,
+      "brier": 0.21990880845157848,
+      "ece": 0.15288238518863526
+    },
+    {
+      "model": "Gradient boosting (uncalibrated)",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.7152591512740495,
+      "roc_auc": 0.7576070049718079,
+      "brier": 0.23500128400576994,
+      "ece": 0.17066102067660857
+    },
+    {
+      "model": "Gradient boosting + Platt",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.7152591512740495,
+      "roc_auc": 0.7576070049718079,
+      "brier": 0.2225758278673779,
+      "ece": 0.15012090513684517
+    }
+  ],
+  "selection_rule": "choose number of trees by validation Brier score; fit before the separate calibration cutoff, calibrate there, and score once on the latest untouched cutoff"
+}

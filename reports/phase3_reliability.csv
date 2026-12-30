@@ -1,0 +1,31 @@
+model,bin,customers,mean_predicted,observed_churn_rate
+Last-purchase recency baseline (uncalibrated),1,430,0.343849,0.213953
+Last-purchase recency baseline (uncalibrated),2,430,0.514897,0.279070
+Last-purchase recency baseline (uncalibrated),3,430,0.608600,0.309302
+Last-purchase recency baseline (uncalibrated),4,430,0.674250,0.372093
+Last-purchase recency baseline (uncalibrated),5,429,0.724693,0.473193
+Last-purchase recency baseline (uncalibrated),6,429,0.763367,0.538462
+Last-purchase recency baseline (uncalibrated),7,429,0.796934,0.634033
+Last-purchase recency baseline (uncalibrated),8,429,0.827553,0.678322
+Last-purchase recency baseline (uncalibrated),9,429,0.840033,0.701632
+Last-purchase recency baseline (uncalibrated),10,429,0.848719,0.720280
+Logistic regression (uncalibrated),1,430,0.166805,0.053488
+Logistic regression (uncalibrated),2,430,0.398311,0.193023
+Logistic regression (uncalibrated),3,430,0.550782,0.320930
+Logistic regression (uncalibrated),4,430,0.656837,0.406977
+Logistic regression (uncalibrated),5,429,0.730959,0.503497
+Logistic regression (uncalibrated),6,429,0.788292,0.545455
+Logistic regression (uncalibrated),7,429,0.836323,0.662005
+Logistic regression (uncalibrated),8,429,0.873336,0.727273
+Logistic regression (uncalibrated),9,429,0.895907,0.755245
+Logistic regression (uncalibrated),10,429,0.917285,0.752914
+Logistic regression + Platt,1,430,0.117118,0.053488
+Logistic regression + Platt,2,430,0.322734,0.193023
+Logistic regression + Platt,3,430,0.482630,0.320930
+Logistic regression + Platt,4,430,0.602730,0.406977
+Logistic regression + Platt,5,429,0.689982,0.503497
+Logistic regression + Platt,6,429,0.758582,0.545455
+Logistic regression + Platt,7,429,0.816268,0.662005
+Logistic regression + Platt,8,429,0.860486,0.727273
+Logistic regression + Platt,9,429,0.887174,0.755245
+Logistic regression + Platt,10,429,0.912067,0.752914

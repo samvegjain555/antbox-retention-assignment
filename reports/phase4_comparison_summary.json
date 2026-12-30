@@ -1,0 +1,73 @@
+{
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "budget_share": 0.1,
+  "max_customers": 429,
+  "offer_cost": 15.0,
+  "gross_margin": 0.3,
+  "assumed_save_rate": 0.25,
+  "spend_measure": "net spend in the prior 90 days (assignment default)",
+  "policies": [
+    {
+      "policy": "A",
+      "ranking": "Recency",
+      "targeted": 429,
+      "offer_cost_total": 6435.0,
+      "test_churners_in_selected": 309,
+      "predicted_value_total": null,
+      "estimated_test_net_profit": -6435.0,
+      "ROI": -1.0
+    },
+    {
+      "policy": "B",
+      "ranking": "Churn probability",
+      "targeted": 429,
+      "offer_cost_total": 6435.0,
+      "test_churners_in_selected": 323,
+      "predicted_value_total": null,
+      "estimated_test_net_profit": -6433.35375,
+      "ROI": -0.9997441724941726
+    },
+    {
+      "policy": "C",
+      "ranking": "Expected value",
+      "targeted": 429,
+      "offer_cost_total": 6435.0,
+      "test_churners_in_selected": 152,
+      "predicted_value_total": 10025.3769917925,
+      "estimated_test_net_profit": 4423.210499999999,
+      "ROI": 0.6873675990675989
+    }
+  ],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 42,
+  "bootstrap_intervals": [
+    {
+      "comparison": "A",
+      "low_95": -7035.0,
+      "high_95": -5835.0
+    },
+    {
+      "comparison": "B",
+      "low_95": -7016.7075,
+      "high_95": -5863.35375
+    },
+    {
+      "comparison": "C",
+      "low_95": 2455.013775,
+      "high_95": 6705.285431249998
+    },
+    {
+      "comparison": "C minus A",
+      "low_95": 8809.6609875,
+      "high_95": 13210.1107125
+    },
+    {
+      "comparison": "C minus B",
+      "low_95": 8770.38583125,
+      "high_95": 13160.14486875
+    }
+  ],
+  "policy_c_break_even_save_rate_at_30pct_margin": 0.1481597727360323,
+  "caveat": "Retrospective estimates under an assumed save rate; bootstrap intervals cover customer sampling only, not uncertainty in model or business assumptions."
+}

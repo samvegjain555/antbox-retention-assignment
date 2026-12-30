@@ -1,0 +1,17 @@
+{
+  "policy": "A: days since last purchase",
+  "ranking_rule": "sort recency_days descending; break ties by Customer ID ascending",
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "budget_share": 0.1,
+  "customers_targeted": 429,
+  "offer_cost": 15.0,
+  "total_offer_cost": 6435.0,
+  "gross_margin": 0.3,
+  "save_rate": 0.25,
+  "churners_targeted": 309,
+  "estimated_net_profit": -6435.0,
+  "roi": -1.0,
+  "profit_assumption": "for evaluation only: expected saved margin is counted for customers labeled churned; offer cost is paid for every target",
+  "selection_uses_future_labels": false
+}

@@ -1,0 +1,4 @@
+model,base_rate,pr_auc,roc_auc,brier,ece
+Regularized logistic regression + Platt,0.491849,0.715266,0.764501,0.219909,0.152882
+Gradient boosting (uncalibrated),0.491849,0.715259,0.757607,0.235001,0.170661
+Gradient boosting + Platt,0.491849,0.715259,0.757607,0.222576,0.150121

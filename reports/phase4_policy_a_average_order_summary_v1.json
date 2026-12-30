@@ -1,0 +1,15 @@
+{
+  "policy_variant": "A descending, average spend per order",
+  "ranking_rule": "sort recency_days descending; break ties by Customer ID ascending",
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "customers_targeted": 429,
+  "offer_cost": 15.0,
+  "total_offer_cost": 6435.0,
+  "spend_definition": "net spend in the prior 365 days divided by invoice count in that window",
+  "churners_targeted": 309,
+  "estimated_net_profit": 2405.628375,
+  "roi": 0.3738350233100233,
+  "selection_uses_future_labels": false,
+  "assignment_note": "this average-per-order calculation is an extra sensitivity; the brief's main calculation uses last-90-day spend"
+}

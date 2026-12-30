@@ -1,0 +1,38 @@
+{
+  "test_cutoff": "2011-09-11",
+  "test_customers": 4294,
+  "budget_share_cap": 0.1,
+  "maximum_customers": 429,
+  "maximum_budget": 6435.0,
+  "save_rate": 0.25,
+  "gross_margin": 0.3,
+  "selections": [
+    {
+      "variant": "C: expected value using prior 90-day spend",
+      "spend_measure": "spend_90d",
+      "customers_targeted": 429,
+      "offer_cost_each": 15.0,
+      "total_offer_cost": 6435.0,
+      "predicted_expected_value_total": 10025.3769917925,
+      "average_predicted_churn_probability": 0.5041923566433566,
+      "churners_targeted": 152,
+      "estimated_test_net_profit": 4423.2105,
+      "roi": 0.6873675990675991
+    },
+    {
+      "variant": "C sensitivity: expected value using average order value",
+      "spend_measure": "average_invoice_value",
+      "customers_targeted": 429,
+      "offer_cost_each": 15.0,
+      "total_offer_cost": 6435.0,
+      "predicted_expected_value_total": 17405.32890798329,
+      "average_predicted_churn_probability": 0.7472580955710955,
+      "churners_targeted": 247,
+      "estimated_test_net_profit": 12788.860075,
+      "roi": 1.9873908430458431
+    }
+  ],
+  "selection_uses_future_labels": false,
+  "profit_note": "actual test labels are used only for historical profit evaluation; the 25% save rate is assumed, not measured by an experiment",
+  "assignment_note": "prior 90-day spend is the required main result; average order value is an alternate sensitivity"
+}

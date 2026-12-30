@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="320.0" y="24" text-anchor="middle" font-family="Arial" font-size="18">Reliability on final test window</text>
+<line x1="75.0" y1="435.0" x2="615.0" y2="35.0" stroke="#777" stroke-dasharray="6,5"/>
+<line x1="75.0" y1="35" x2="75.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="435.0" x2="615" y2="435.0" stroke="#eee"/>
+<text x="75.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">0.0</text>
+<text x="63" y="439.0" text-anchor="end" font-family="Arial" font-size="12">0.0</text>
+<line x1="183.0" y1="35" x2="183.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="355.0" x2="615" y2="355.0" stroke="#eee"/>
+<text x="183.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">0.2</text>
+<text x="63" y="359.0" text-anchor="end" font-family="Arial" font-size="12">0.2</text>
+<line x1="291.0" y1="35" x2="291.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="275.0" x2="615" y2="275.0" stroke="#eee"/>
+<text x="291.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">0.4</text>
+<text x="63" y="279.0" text-anchor="end" font-family="Arial" font-size="12">0.4</text>
+<line x1="399.0" y1="35" x2="399.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="195.0" x2="615" y2="195.0" stroke="#eee"/>
+<text x="399.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">0.6</text>
+<text x="63" y="199.0" text-anchor="end" font-family="Arial" font-size="12">0.6</text>
+<line x1="507.0" y1="35" x2="507.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="114.99999999999999" x2="615" y2="114.99999999999999" stroke="#eee"/>
+<text x="507.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">0.8</text>
+<text x="63" y="118.99999999999999" text-anchor="end" font-family="Arial" font-size="12">0.8</text>
+<line x1="615.0" y1="35" x2="615.0" y2="435" stroke="#eee"/>
+<line x1="75" y1="35.0" x2="615" y2="35.0" stroke="#eee"/>
+<text x="615.0" y="457" text-anchor="middle" font-family="Arial" font-size="12">1.0</text>
+<text x="63" y="39.0" text-anchor="end" font-family="Arial" font-size="12">1.0</text>
+<polyline points="260.7,349.4 353.0,323.4 403.6,311.3 439.1,286.2 466.3,245.7 487.2,219.6 505.3,181.4 521.9,163.7 528.6,154.3 533.3,146.9" fill="none" stroke="#b13ab7" stroke-width="3"/>
+<circle cx="260.7" cy="349.4" r="4" fill="#b13ab7"/>
+<circle cx="353.0" cy="323.4" r="4" fill="#b13ab7"/>
+<circle cx="403.6" cy="311.3" r="4" fill="#b13ab7"/>
+<circle cx="439.1" cy="286.2" r="4" fill="#b13ab7"/>
+<circle cx="466.3" cy="245.7" r="4" fill="#b13ab7"/>
+<circle cx="487.2" cy="219.6" r="4" fill="#b13ab7"/>
+<circle cx="505.3" cy="181.4" r="4" fill="#b13ab7"/>
+<circle cx="521.9" cy="163.7" r="4" fill="#b13ab7"/>
+<circle cx="528.6" cy="154.3" r="4" fill="#b13ab7"/>
+<circle cx="533.3" cy="146.9" r="4" fill="#b13ab7"/>
+<polyline points="165.1,413.6 290.1,357.8 372.4,306.6 429.7,272.2 469.7,233.6 500.7,216.8 526.6,170.2 546.6,144.1 558.8,132.9 570.3,133.8" fill="none" stroke="#b13ab7" stroke-width="3"/>
+<circle cx="165.1" cy="413.6" r="4" fill="#b13ab7"/>
+<circle cx="290.1" cy="357.8" r="4" fill="#b13ab7"/>
+<circle cx="372.4" cy="306.6" r="4" fill="#b13ab7"/>
+<circle cx="429.7" cy="272.2" r="4" fill="#b13ab7"/>
+<circle cx="469.7" cy="233.6" r="4" fill="#b13ab7"/>
+<circle cx="500.7" cy="216.8" r="4" fill="#b13ab7"/>
+<circle cx="526.6" cy="170.2" r="4" fill="#b13ab7"/>
+<circle cx="546.6" cy="144.1" r="4" fill="#b13ab7"/>
+<circle cx="558.8" cy="132.9" r="4" fill="#b13ab7"/>
+<circle cx="570.3" cy="133.8" r="4" fill="#b13ab7"/>
+<polyline points="138.2,413.6 249.3,357.8 335.6,306.6 400.5,272.2 447.6,233.6 484.6,216.8 515.8,170.2 539.7,144.1 554.1,132.9 567.5,133.8" fill="none" stroke="#b13ab7" stroke-width="3"/>
+<circle cx="138.2" cy="413.6" r="4" fill="#b13ab7"/>
+<circle cx="249.3" cy="357.8" r="4" fill="#b13ab7"/>
+<circle cx="335.6" cy="306.6" r="4" fill="#b13ab7"/>
+<circle cx="400.5" cy="272.2" r="4" fill="#b13ab7"/>
+<circle cx="447.6" cy="233.6" r="4" fill="#b13ab7"/>
+<circle cx="484.6" cy="216.8" r="4" fill="#b13ab7"/>
+<circle cx="515.8" cy="170.2" r="4" fill="#b13ab7"/>
+<circle cx="539.7" cy="144.1" r="4" fill="#b13ab7"/>
+<circle cx="554.1" cy="132.9" r="4" fill="#b13ab7"/>
+<circle cx="567.5" cy="133.8" r="4" fill="#b13ab7"/>
+<text x="345.0" y="485" text-anchor="middle" font-family="Arial" font-size="14">Mean predicted churn probability</text>
+<text x="18" y="235.0" transform="rotate(-90 18 235.0)" text-anchor="middle" font-family="Arial" font-size="14">Observed churn rate</text>
+<line x1="90" y1="55" x2="114" y2="55" stroke="#b13ab7" stroke-width="3"/>
+<text x="122" y="59" font-family="Arial" font-size="12">Last-purchase recency baseline (uncalibrated)</text>
+<line x1="90" y1="77" x2="114" y2="77" stroke="#b13ab7" stroke-width="3"/>
+<text x="122" y="81" font-family="Arial" font-size="12">Logistic regression raw</text>
+<line x1="90" y1="99" x2="114" y2="99" stroke="#b13ab7" stroke-width="3"/>
+<text x="122" y="103" font-family="Arial" font-size="12">Logistic regression + Platt</text>
+</svg>

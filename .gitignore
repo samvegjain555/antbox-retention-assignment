@@ -1,0 +1,20 @@
+# Keep the public app deployable without committing large raw/intermediate files.
+/document.pdf
+/antbox-churn/
+/antbox-model-comparison-final/
+/online+retail+ii/
+/online+retail+ii.zip
+/app.zip
+/artifacts/transactions_raw.csv
+/artifacts/transactions_clean.csv
+/artifacts/transactions_clean_net.csv
+/artifacts/customers_clean.csv
+/artifacts/customers_clean_net.csv
+/artifacts/phase2_asof_snapshot_*.csv
+/artifacts/snapshot_*.csv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.streamlit/secrets.toml
+.env

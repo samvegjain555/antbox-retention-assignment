@@ -1,0 +1,4 @@
+model,base_rate,pr_auc,roc_auc,brier,ece
+Last-purchase recency baseline (uncalibrated),0.491849,0.658333,0.706555,0.262628,0.202293
+Regularized logistic regression (uncalibrated),0.491849,0.715266,0.764501,0.233077,0.189413
+Regularized logistic regression + Platt,0.491849,0.715266,0.764501,0.219909,0.152882

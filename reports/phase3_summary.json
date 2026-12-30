@@ -1,0 +1,84 @@
+{
+  "baseline": "Last-purchase recency; its probability mapping is trained only on earlier cutoff examples",
+  "model": "regularized logistic regression using the 15 numeric Phase 2 features",
+  "validation_cutoff": "2011-03-15",
+  "calibration_cutoff": "2011-06-13",
+  "final_test_cutoff": "2011-09-11",
+  "training_cutoffs": [
+    "2010-12-15",
+    "2011-03-15"
+  ],
+  "test_customers": 4294,
+  "selected_l2_penalty": 0.001,
+  "platt_calibrator": {
+    "intercept": -0.2945653098729673,
+    "slope": 1.0949138317168683
+  },
+  "baseline_validation_candidates": [
+    {
+      "baseline_candidate": "Last-purchase recency",
+      "base_rate": 0.6252921926133708,
+      "pr_auc": 0.7845191501539147,
+      "roc_auc": 0.7174828738172002,
+      "brier": 0.2251927648579676,
+      "ece": 0.13614471907740625
+    },
+    {
+      "baseline_candidate": "Recency / usual-gap ratio",
+      "base_rate": 0.6252921926133708,
+      "pr_auc": 0.6516850822889589,
+      "roc_auc": 0.500841179797226,
+      "brier": 0.23975548778731828,
+      "ece": 0.09007109684400255
+    }
+  ],
+  "selection_rule": "choose L2 penalty on the validation cutoff using earlier cutoffs; fit before the separate calibration cutoff, calibrate probabilities there, and score once on the latest untouched cutoff",
+  "features": [
+    "recency_days",
+    "tenure_days",
+    "invoice_count_365d",
+    "spend_365d",
+    "spend_90d",
+    "invoice_count_90d",
+    "average_invoice_value",
+    "mean_gap_days",
+    "unique_products_365d",
+    "country_count_365d",
+    "cancellations_365d",
+    "cancelled_value_365d",
+    "is_repeat",
+    "is_uk",
+    "wholesale_flag_365d"
+  ],
+  "results": [
+    {
+      "model": "Last-purchase recency baseline (uncalibrated)",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.6583330225973891,
+      "roc_auc": 0.7065552696997472,
+      "brier": 0.262627787440654,
+      "ece": 0.20229250297156995
+    },
+    {
+      "model": "Regularized logistic regression (uncalibrated)",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.7152658769782878,
+      "roc_auc": 0.7645009617254118,
+      "brier": 0.23307705426145905,
+      "ece": 0.1894125333408206
+    },
+    {
+      "model": "Regularized logistic regression + Platt",
+      "base_rate": 0.4918490917559385,
+      "pr_auc": 0.7152658769782878,
+      "roc_auc": 0.7645009617254118,
+      "brier": 0.21990880797611803,
+      "ece": 0.1528823773699055
+    }
+  ],
+  "artifacts": {
+    "predictions": "artifacts/phase3_test_predictions.csv",
+    "test_metrics": "reports/phase3_test_metrics.csv",
+    "reliability_chart": "reports/phase3_reliability.svg"
+  }
+}

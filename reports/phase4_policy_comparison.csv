@@ -1,0 +1,4 @@
+policy,ranking,targeted,offer_cost_total,test_churners_in_selected,predicted_value_total,estimated_test_net_profit,ROI
+A,Recency,429,6435.000000,309,,-6435.000000,-1.000000
+B,Churn probability,429,6435.000000,323,,-6433.353750,-0.999744
+C,Expected value,429,6435.000000,152,10025.376992,4423.210500,0.687368

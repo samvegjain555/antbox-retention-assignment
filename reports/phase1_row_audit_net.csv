@@ -1,0 +1,10 @@
+step,rows,revenue
+raw input,1067371,19287250.568
+removed: exact duplicate row,34335,431716.87
+"removed: non-product code (postage, fees, manual)",5870,-71354.97200000001
+removed: zero or negative price,5956,0.0
+removed: zero or missing quantity,0,0.0
+removed: cancel invoice with positive quantity,0,0.0
+removed: missing Customer ID,227045,2568259.38
+kept: sales,776579,17068582.72
+kept: cancellations/returns,17586,-709953.43
