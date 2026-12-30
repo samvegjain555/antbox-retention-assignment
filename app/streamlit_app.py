@@ -89,10 +89,11 @@ policy_names = {
     "B": "Predicted churn risk",
     "C": "Expected net value",
 }
+card_names = {"A": "A: Recency", "B": "B: Churn risk", "C": "C: Expected value"}
 for column, policy in zip(columns, ("A", "B", "C")):
     result = results[policy]
-    column.metric(f"Policy {policy}: {policy_names[policy]}", f"{result['net_profit']:,.0f}",
-                  help="Historical test-window estimate using the observed churn label and assumed save rate")
+    column.metric(f"Policy {card_names[policy]}", f"{result['net_profit']:,.0f}",
+                  help=f"{policy_names[policy]}. Historical test-window estimate using the observed churn label and assumed save rate")
     column.caption(f"ROI {result['roi']:.0%} · {result['targeted']:,} targeted · {result['churners_reached']:,} had the churn label")
 
 chart = pd.DataFrame({"Policy": [f"{k}: {policy_names[k]}" for k in ("A", "B", "C")],
